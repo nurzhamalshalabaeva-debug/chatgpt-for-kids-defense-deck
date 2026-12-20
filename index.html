@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT for Kids — Защита бюджета и инвесторское демо (Series A)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sidebar: #0b1120;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent: #38bdf8;
+    }
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --accent: #0284c7;
+    }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .sidebar {
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+    }
+    .muted {
+      color: var(--text-muted);
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      background-color: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Sidebar -->
+  <aside class="sidebar w-full md:w-72 flex-shrink-0 flex flex-col justify-between p-4">
+    <div>
+      <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color: var(--border-color);">
+        <div>
+          <div class="text-xs uppercase tracking-wider muted">Series A • 12 недель</div>
+          <h1 class="text-lg font-bold" style="color: var(--accent);">ChatGPT for Kids</h1>
+        </div>
+        <button id="themeToggle" class="px-2.5 py-1 rounded text-xs card hover:opacity-80" title="Сменить тему">
+          ☀️ / 🌙
+        </button>
+      </div>
+      <nav id="sidebarNav" class="space-y-1 text-sm">
+        <button class="nav-btn active w-full text-left px-3 py-2 rounded transition" data-page="1">1. Условия кейса и критерии оценки</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="2">2. Контекст и рамка кейса 1</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="3">3. Бенчмарки с пабликов</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="4">4. Болезнь iOS-инженера</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="5">5. Неоптимальная архитектура</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="6">6. Внезапное «Демо» инвесторам</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="7">7. UI/UX фокус (Пакет A)</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="8">8. Экономика и симулятор</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="9">9. Task #4: Фидбек и PII/DLP</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="10">10. ИТОГИ и что сверх задания</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="11">11. Плейбук PM / PMM / CEO</button>
+        <button class="nav-btn w-full text-left px-3 py-2 rounded transition" data-page="12">12. Источники бенчмарков</button>
+      </nav>
+    </div>
+    <div class="mt-6 pt-3 border-t text-xs muted leading-relaxed" style="border-color: var(--border-color);">
+      Выполнено <strong>Nurzhamal Shalabayeva</strong> в рамках учебного кейса «ChatGPT for Kids» (Series A), решения основывались на бенчмарках рынка и анализе метрик
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-8 overflow-y-auto max-w-6xl mx-auto w-full">
+
+    <!-- PAGE 1 -->
+    <section id="page-1" class="page-section active space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 1 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Условия кейса и критерии оценки</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5 rounded-xl">
+          <h3 class="font-semibold text-base mb-2" style="color: var(--accent);">Исходная ситуация</h3>
+          <p class="text-sm leading-relaxed">
+            Series A стартап с существующими клиентами и высоким потенциалом. Позиция: <strong>Product Manager</strong>,
+            вынужденно закрывающий роль <strong>TPM</strong> из-за нехватки ресурсов. Продукт: <strong>«ChatGPT for Kids»</strong>
+            — мобильное приложение для детей от 2 до 12 лет. Цель квартала: сделать early/draft-версию для тестирования на
+            «внутренних клиентах» (детях сотрудников).
+          </p>
+        </div>
+        <div class="card p-5 rounded-xl">
+          <h3 class="font-semibold text-base mb-2" style="color: var(--accent);">Состав стейкхолдеров</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full card">1 iOS Engineer</span>
+            <span class="px-2.5 py-1 rounded-full card">1 Android Engineer</span>
+            <span class="px-2.5 py-1 rounded-full card">2 Generalist Engineers</span>
+            <span class="px-2.5 py-1 rounded-full card">UI/UX Designer</span>
+            <span class="px-2.5 py-1 rounded-full card">CEO</span>
+            <span class="px-2.5 py-1 rounded-full card">CFO</span>
+            <span class="px-2.5 py-1 rounded-full card">CTO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl space-y-3">
+        <h3 class="font-semibold text-base" style="color: var(--accent);">Task #2 (MEDIUM): Три кризиса в реализации</h3>
+        <ul class="list-disc pl-5 text-sm space-y-1.5">
+          <li>В процессе планирования <strong>инженер по iOS заболел</strong> и не сможет работать 1 месяц.</li>
+          <li>В процессе тестирования выясняется, что <strong>изначальная архитектура неоптимальна</strong> для производительности — нужно менять подход.</li>
+          <li>Абсолютно из ниоткуда изменился план: руководство запланировало <strong>«Демо» для инвесторов</strong> прямо в фазе релиза. Нужно срочно ускоряться.</li>
+        </ul>
+      </div>
+
+      <div class="card p-5 rounded-xl space-y-3">
+        <h3 class="font-semibold text-base" style="color: var(--accent);">Task #4 (CREATIVE) и критерии приёмки</h3>
+        <ul class="list-disc pl-5 text-sm space-y-1.5">
+          <li>Механизмы изучения удовлетворённости реальных клиентов после запуска (при невозможности предугадать реакцию).</li>
+          <li>Подход к идентификации чувствительных данных (примеры чувствительных и нечувствительных данных).</li>
+          <li>Превращение данных в информацию и технический стек инструментов.</li>
+          <li><strong>Критерии приёмки:</strong> конкретные действия по каждой из трёх ситуаций; учтён состав стейкхолдеров (с кем и что согласуется); есть обоснование подхода.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page-2" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 2 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Контекст, продуктовый фокус и стратегическая рамка (из кейса 1)</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card p-5 rounded-xl">
+          <div class="text-xs muted">Выборка внутреннего пилота</div>
+          <div class="text-2xl font-bold mt-1" style="color: var(--accent);">14–21 ребёнок</div>
+          <div class="text-xs muted mt-1">7 семей сотрудников (~7 детей в когорте)</div>
+        </div>
+        <div class="card p-5 rounded-xl">
+          <div class="text-xs muted">Hard Cap API на тест</div>
+          <div class="text-2xl font-bold mt-1" style="color: var(--accent);">$50–$100</div>
+          <div class="text-xs muted mt-1">Лимит 30 сообщ./день, алерты 50% и 80%</div>
+        </div>
+        <div class="card p-5 rounded-xl">
+          <div class="text-xs muted">Порог задержки (End-to-End)</div>
+          <div class="text-2xl font-bold mt-1" style="color: var(--accent);">≤ 3.5 сек</div>
+          <div class="text-xs muted mt-1">Провал теста при > 3.5 сек</div>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl">
+        <h3 class="font-semibold mb-3" style="color: var(--accent);">Kill Criteria и протокол «серой зоны» (Нед. 12)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-color);">
+                <th class="py-2 pr-4">Исход на Gate</th>
+                <th class="py-2 pr-4">Условия</th>
+                <th class="py-2">Управленческое решение</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--border-color);">
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-emerald-400">Масштабировать</td>
+                <td class="py-2.5 pr-4">0 P0 безопасности; возвраты >30% за 14 дней; ≥50% доверия родителей</td>
+                <td class="py-2.5">Переход к внешнему WTP-гейту (Painted Door $12 vs $15 vs +$5 Voice, трипваер $1–$3)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-amber-400">«Серая зона»</td>
+                <td class="py-2.5 pr-4">0 P0 и доверие ≥50%, но возвраты в коридоре 25–30%</td>
+                <td class="py-2.5">Продление draft запрещено: либо 1 точечный 2-нед. спринт + перезамер, либо пивот</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-rose-400">Закрыть</td>
+                <td class="py-2.5 pr-4">≥1 неустранимый P0; возвраты &lt;25% (или сессия &lt;90 сек); доверие &lt;50%</td>
+                <td class="py-2.5">Остановка направления и сохранение ресурса на основной продукт</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl">
+        <h3 class="font-semibold mb-2" style="color: var(--accent);">Ограничение внутреннего пилота</h3>
+        <p class="text-sm leading-relaxed">
+          Ответы сотрудников «оставил бы ребёнку» считаются только <strong>косвенным сигналом</strong> (из-за лояльности и профдеформации).
+          Готовность платить (WTP) на холодном/органическом рынке обязательно проверяется отдельным внешним гейтом до дорогой сборки Family Plan.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page-3" class="page-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="text-xs uppercase tracking-wider muted">Раздел 3 из 12</div>
+          <h2 class="text-2xl font-bold mt-1">Бенчмарки по ресерчу (Reddit / GitHub / открытые практики)</h2>
+        </div>
+        <select id="benchmarkFilter" class="card px-3 py-2 rounded-lg text-sm">
+          <option value="all">Все сферы</option>
+          <option value="Ресурсы">Ресурсы / iOS</option>
+          <option value="Архитектура">Архитектура / AI</option>
+          <option value="Демо">Демо / PM</option>
+          <option value="Безопасность">Безопасность / COPPA</option>
+          <option value="UX">Product Design / UX</option>
+        </select>
+      </div>
+
+      <div class="card p-5 rounded-xl overflow-x-auto space-y-3">
+        <div class="text-xs muted p-2.5 rounded-lg" style="background: rgba(56,189,248,0.08);">
+          <strong>Важно:</strong> цифры ниже — верхние ориентиры из открытых бенчмарков; фактические замеры P50/P95, cache hit-rate и pass^8 на нашем стеке фиксируются в таблице на стр. 5 до демо.
+        </div>
+        <table class="w-full text-sm text-left border-collapse" id="benchmarkTable">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <th class="py-2 pr-3">Ранг</th>
+              <th class="py-2 pr-3">Сфера</th>
+              <th class="py-2 pr-3">Решение</th>
+              <th class="py-2 pr-3">Эффект / Последствия</th>
+              <th class="py-2">Сроки</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-color);">
+            <tr data-cat="Демо">
+              <td class="py-2.5 pr-3 font-bold">1</td>
+              <td class="py-2.5 pr-3">Демо / PM</td>
+              <td class="py-2.5 pr-3">3 пакета компромиссов (A/B/C) + резервное видео 60–90 с + prewarm кэша</td>
+              <td class="py-2.5 pr-3">Разводит демо и тест, убирает риск живых сбоев; сдвиг теста на 1–2 нед. при Пакете A</td>
+              <td class="py-2.5">1–2 дня на пакет; freeze за 48 ч</td>
+            </tr>
+            <tr data-cat="Архитектура">
+              <td class="py-2.5 pr-3 font-bold">2</td>
+              <td class="py-2.5 pr-3">Архитектура / AI</td>
+              <td class="py-2.5 pr-3">Strangler Fig за feature flag + отключение reasoning + стриминг и Redis/prefix кэш</td>
+              <td class="py-2.5 pr-3">Без rewrite (дороже в 2–3×); ориентир 410–700 мс TTFT и 41–90% экономии токенов (требует замера)</td>
+              <td class="py-2.5">1–2 дня аудит; 3–7 дней стриминг/кэш</td>
+            </tr>
+            <tr data-cat="Ресурсы">
+              <td class="py-2.5 pr-3 font-bold">3</td>
+              <td class="py-2.5 pr-3">Ресурсы / iOS</td>
+              <td class="py-2.5 pr-3">Заморозка нативной iOS-ветки, фокус на Android-first (без случайного контрактора)</td>
+              <td class="py-2.5 pr-3">Нулевая задержка старта на Android; на iOS нет нативной сборки на фазе теста</td>
+              <td class="py-2.5">24–48 ч на решение</td>
+            </tr>
+            <tr data-cat="Безопасность">
+              <td class="py-2.5 pr-3 font-bold">4</td>
+              <td class="py-2.5 pr-3">Безопасность / COPPA</td>
+              <td class="py-2.5 pr-3">OpenAI Moderation API (threshold 0.5) + privacy-by-design (COPPA 2026)</td>
+              <td class="py-2.5 pr-3">Фильтр по 13 категориям (~200–300 мс), удаление аудио после ответа, запрет обучения без согласия</td>
+              <td class="py-2.5">2–5 дней модерация; 1–2 нед. хранение</td>
+            </tr>
+            <tr data-cat="UX">
+              <td class="py-2.5 pr-3 font-bold">5</td>
+              <td class="py-2.5 pr-3">Product Design / UX</td>
+              <td class="py-2.5 pr-3">Крупные кнопки 2×2 см, шрифт 14/12 pt, формат «научи исследователя», родители вне поля зрения</td>
+              <td class="py-2.5 pr-3">Меньше ошибок и фрустрации у детей, чистая обратная связь без подсказок взрослых</td>
+              <td class="py-2.5">1 неделя на экраны и гайды</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section id="page-4" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 4 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Болезнь iOS-инженера на 1 месяц (Bus Factor = 1)</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5 rounded-xl space-y-2">
+          <h3 class="font-semibold" style="color: var(--accent);">Принятое решение</h3>
+          <p class="text-sm leading-relaxed">
+            Замораживаем нативную iOS-ветку и переходим на <strong>Android-first</strong> (RC-сборка во внутреннем треке Google Play).
+            Отдельный WebView / веб-клиент силами Generalist Engineers снимаем, чтобы не плодить второй фронт перед демо.
+          </p>
+        </div>
+        <div class="card p-5 rounded-xl space-y-2">
+          <h3 class="font-semibold" style="color: var(--accent);">Формулировка для инвесторов</h3>
+          <p class="text-sm italic leading-relaxed">
+            «Мы сознательно держим single-platform дисциплину (Android-first): параллельный натив до подтверждения удержания и WTP —
+            неэффективное сжигание runway. После Decision Gate оценим React Native (экономия ~30–40% ресурса)».
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl">
+        <h3 class="font-semibold mb-3" style="color: var(--accent);">Матрица согласований</h3>
+        <div class="grid sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <div class="font-semibold">CEO</div>
+            <div class="muted text-xs mt-1">Утверждает срез до 1 платформы, 1 когорты (6–9 лет) и 1 режима + нарратив для инвестора.</div>
+          </div>
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <div class="font-semibold">CTO и Android Engineer</div>
+            <div class="muted text-xs mt-1">Фиксируют единый JSON-контракт API и объём RC-сборки без параллельных правок.</div>
+          </div>
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <div class="font-semibold">CFO</div>
+            <div class="muted text-xs mt-1">Подтверждает экономию: ноль расходов на срочного контрактора с долгим онбордингом.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section id="page-5" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 5 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Неоптимальная архитектура техсоставляющей</h2>
+      </div>
+
+      <div class="card p-5 rounded-xl space-y-4">
+        <p class="text-sm">
+          Отказ от полного rewrite (обычно в 2–3 раза дороже) в пользу инкрементальной модернизации <strong>Strangler Fig</strong>
+          на одном критическом узле (LLM-шлюз) за одним <code>feature flag</code> с проверенным откатом.
+        </p>
+        <div class="grid md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-rose-400">Уровень 0 (Неприкосновенно)</div>
+            <div class="mt-1 muted">Двойная модерация, лимит 30 сообщ./день, ноль PII в логах, запрет обучения на данных.</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-amber-400">Уровень 1 (COPPA 2026)</div>
+            <div class="mt-1 muted">Нет бессрочного хранения чатов/эмбеддингов; удаление аудио сразу после ответа.</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-sky-400">Уровень 2 (Стабильность)</div>
+            <div class="mt-1 muted">Strangler Fig за feature flag, таймаут ≤ 3.5 сек, мягкие fallback-ответы.</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-emerald-400">Уровень 3 (Оптимизации)</div>
+            <div class="mt-1 muted">Отключение reasoning, стриминг по 1-му предложению, prefix/exact-match кэш.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl text-sm">
+        <h3 class="font-semibold mb-2" style="color: var(--accent);">Перевод бенчмарков в проверяемый SLA</h3>
+        <p class="leading-relaxed">
+          Внешние цифры (<code>410–700 мс</code>, <code>20–45%</code> hit-rate, <code>41–90%</code> экономии токенов) — это верхний ориентир гипотезы, а не обещание.
+          До демо выполняется прогон <strong>200–300 синтетических детских запросов</strong> на реальном бэкенде с замером <strong>P50/P95</strong>,
+          реального hit-rate и цены 1 000 сообщений. Целевой порог пилота: <strong>≤ 3.5 сек</strong>.
+        </p>
+        <div class="mt-4 pt-3 border-t overflow-x-auto" style="border-color: var(--border-color);">
+          <div class="text-xs font-semibold mb-2">Факт нашего стенда (заполняется до демо):</div>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-color);">
+                <th class="py-1.5 pr-3">P50 (TTFT/TTFA)</th>
+                <th class="py-1.5 pr-3">P95 (TTFT/TTFA)</th>
+                <th class="py-1.5 pr-3">Cache hit-rate</th>
+                <th class="py-1.5 pr-3">Цена / 1 000 сообщ.</th>
+                <th class="py-1.5">Стабильность pass^8</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono muted">
+              <tr>
+                <td class="py-2 pr-3">[ __ мс ]</td>
+                <td class="py-2 pr-3">[ __ мс ] (цель ≤ 3.5 с)</td>
+                <td class="py-2 pr-3">[ __ % ]</td>
+                <td class="py-2 pr-3">[ $__ ]</td>
+                <td class="py-2">[ __ / 8 ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section id="page-6" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 6 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Внезапное «Демо» для инвесторов в фазе релиза</h2>
+      </div>
+
+      <div class="card p-5 rounded-xl space-y-4">
+        <div class="flex flex-wrap gap-2" id="pkgTabs">
+          <button class="pkg-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-500 text-slate-900" data-pkg="A">Пакет A (Выбран)</button>
+          <button class="pkg-btn px-3 py-1.5 rounded-lg text-sm card" data-pkg="B">Пакет B (Объём)</button>
+          <button class="pkg-btn px-3 py-1.5 rounded-lg text-sm card" data-pkg="C">Пакет C (Всё сразу)</button>
+        </div>
+        <div class="p-4 rounded-lg border space-y-2 text-xs" style="border-color: var(--border-color);">
+          <div class="font-semibold" style="color: var(--accent);">Визуальная карта квартала (до vs после Пакета A)</div>
+          <div class="space-y-1.5 font-mono">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <span class="w-36 muted">Базовый план:</span>
+              <div class="flex-1 flex rounded overflow-hidden text-center text-[11px] font-semibold">
+                <span class="bg-slate-700 py-1 px-2" style="width: 66%;">Нед. 1–8: Сборка + QA</span>
+                <span class="bg-sky-500/40 py-1 px-2" style="width: 17%;">Нед. 9–10: Тест</span>
+                <span class="bg-emerald-500/40 py-1 px-2" style="width: 17%;">Нед. 11–12: Gate</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <span class="w-36 text-sky-400">Пакет A (+1 нед.):</span>
+              <div class="flex-1 flex rounded overflow-hidden text-center text-[11px] font-semibold">
+                <span class="bg-slate-700 py-1 px-2" style="width: 66%;">Нед. 1–8: Сборка</span>
+                <span class="bg-amber-500/50 py-1 px-1" style="width: 8%;">Демо</span>
+                <span class="bg-sky-500/40 py-1 px-1" style="width: 17%;">Нед. 10–11: Тест</span>
+                <span class="bg-emerald-500/50 py-1 px-1" style="width: 9%;">Гейт</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <span class="w-36 text-amber-400">Правило границы:</span>
+              <span class="muted">Сдвиг теста на +1 нед. сохраняет Decision Gate на Нед. 12 (2 уик-энда); при +2 нед. Gate фиксирован на Нед. 13 без новых фич.</span>
+            </div>
+          </div>
+        </div>
+        <div id="pkgDetails" class="text-sm leading-relaxed p-4 rounded-lg" style="background: rgba(56,189,248,0.08);">
+          <strong>Пакет A:</strong> Дата демо держится на узком happy path (Android RC, 1 режим, 6–9 лет). Страховка: 3–4 контролируемых сценария,
+          <code>prewarm</code> кэша, предзаписанное резервное видео на 60–90 сек, <code>code freeze</code> за 48 часов.
+          Часть внутреннего теста сдвигается на 1–2 недели (Decision Gate остаётся на Нед. 12–13 без добавления новых фич).
+          <p class="mt-2 pt-2 border-t text-xs" style="border-color: var(--border-color);"><strong>Влияние на выручку (48 ч freeze перед демо):</strong> на паузу ставятся только некритичные доработки и бэклог текущих клиентов (улучшения UI, плановые оптимизации, новые запросы без SLA); прод-поддержка, биллинг и инциденты P0/P1 работают в штатном режиме.</p>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold" style="color: var(--accent);">Жёсткий 60-секундный спич CEO</h3>
+          <div class="flex items-center gap-2">
+            <span id="timerDisplay" class="font-mono text-sm px-2.5 py-1 rounded card">01:00</span>
+            <button id="startTimerBtn" class="px-3 py-1 rounded text-xs font-semibold bg-emerald-500 text-slate-950 hover:opacity-90">Старт</button>
+            <button id="resetTimerBtn" class="px-3 py-1 rounded text-xs card">Сброс</button>
+          </div>
+        </div>
+        <blockquote class="text-sm italic leading-relaxed border-l-4 pl-4" style="border-color: var(--accent);">
+          «За этот квартал мы проверяем не "готовый комбайн для всех возрастов", а одну ставку: возвращаются ли дети и доверяют ли нам родители настолько,
+          чтобы оставить приложение на телефоне. Чтобы не сжечь ресурс Series A на преждевременный масштаб, мы осознанно пошли по <strong>Пакету A</strong>:
+          <strong>Android-first</strong>, один игровой режим, заморозка параллельного нативного iOS до подтверждения core-ценности. Безопасность неприкосновенна:
+          двойная модерация, лимит 30 сообщений/день и ноль хранения детских PII. Сегодня вы видите узкий happy path и застрахованный сценарий.
+          Дальше — две жёсткие отсечки: 14-дневный тест (0 P0, &gt;30% возвратов, ≥50% доверия родителей) и внешний WTP-гейт (Painted Door $12 vs $15 и трипваер $1–$3).
+          Только после обоих гейтов мы открываем бюджет на iOS и Family Plan».
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section id="page-7" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 7 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">UI/UX и возрастной фокус под Пакет A (когорта 6–9 лет)</h2>
+      </div>
+
+      <p class="text-sm muted">
+        Чтобы не перерисовывать всё в последний момент, под демо и первую волну пилота полируются ровно 4 экрана для когорты 6–9 лет.
+        Ветки 2–5 и 10–12 лет временно скрыты.
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-4 rounded-2xl flex flex-col justify-between min-h-[260px]">
+          <div class="text-xs uppercase muted">Экран 1 • Старт</div>
+          <div class="my-4 p-4 rounded-xl text-center" style="background: rgba(56,189,248,0.12);">
+            <div class="text-2xl mb-2">🎮</div>
+            <div class="font-bold text-sm">Гейм-архитектор / Детектив</div>
+            <div class="mt-3 px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs">НАЧАТЬ ИГРУ</div>
+          </div>
+          <div class="text-xs muted">Крупные кнопки от 2×2 см, простые тапы без скроллинга.</div>
+        </div>
+
+        <div class="card p-4 rounded-2xl flex flex-col justify-between min-h-[260px]">
+          <div class="text-xs uppercase muted">Экран 2 • Чат + чипсы</div>
+          <div class="my-4 space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl" style="background: rgba(148,163,184,0.15);">«Нашли сундук в парке! Что откроем?»</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-300">🔑 Золотой ключ</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-300">🗺️ Карту</span>
+            </div>
+          </div>
+          <div class="text-xs muted">Минимум текста, интерактивные чипсы выбора.</div>
+        </div>
+
+        <div class="card p-4 rounded-2xl flex flex-col justify-between min-h-[260px]">
+          <div class="text-xs uppercase muted">Экран 3 • Мягкий Fallback</div>
+          <div class="my-4 p-3.5 rounded-xl text-xs" style="background: rgba(251,191,36,0.14);">
+            «Ой, тут связь моргнула — попробуем ещё раз? Давай лучше придумаем следующий ход!»
+          </div>
+          <div class="text-xs muted">1–2 коротких предложения, без пугающих алертов и морали.</div>
+        </div>
+
+        <div class="card p-4 rounded-2xl flex flex-col justify-between min-h-[260px]">
+          <div class="text-xs uppercase muted">Экран 4 • Профиль и Репорт</div>
+          <div class="my-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg border" style="border-color: var(--border-color);">
+              <span>Когорта:</span>
+              <span class="font-bold">6–9 лет</span>
+            </div>
+            <button class="w-full py-2 rounded-lg border text-rose-400 border-rose-400/40">⚑ Анонимный репорт</button>
+          </div>
+          <div class="text-xs muted">Тихий бейдж когорты; родительский контур вынесен отдельно.</div>
+        </div>
+      </div>
+
+      <div class="card p-4 rounded-xl border-l-4 text-xs leading-relaxed" style="border-left-color: var(--accent);">
+        <div class="font-semibold mb-1" style="color: var(--accent);">Родительский контур (Parental Gate — строго вне детского экрана)</div>
+        Разовый выбор когорты родителем при выдаче устройства, письменное согласие / VPC (COPPA 2026), жёсткий сброс контекста и таймера сессии при смене ребёнка на общем гаджете, а также родительская анкета (включая чекбокс про последовательную игру нескольких детей подряд).
+      </div>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section id="page-8" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 8 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Экономика проекта и динамический симулятор сбоев</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-5">
+        <!-- Sliders -->
+        <div class="card p-5 rounded-xl space-y-4 text-sm">
+          <h3 class="font-semibold" style="color: var(--accent);">Параметры и форс-мажоры</h3>
+
+          <div>
+            <div class="flex justify-between"><span>Цена Family Plan ($/мес)</span><span id="valPrice" class="font-mono font-bold">$12</span></div>
+            <input id="inPrice" type="range" min="9" max="20" step="1" value="12" class="w-full mt-1" />
+          </div>
+          <div>
+            <div class="flex justify-between"><span>Комиссия стора (%)</span><span id="valFee" class="font-mono font-bold">30%</span></div>
+            <input id="inFee" type="range" min="15" max="30" step="15" value="30" class="w-full mt-1" />
+          </div>
+          <div>
+            <div class="flex justify-between"><span>Базовый Churn (%/мес)</span><span id="valChurn" class="font-mono font-bold">8%</span></div>
+            <input id="inChurn" type="range" min="4" max="20" step="1" value="8" class="w-full mt-1" />
+          </div>
+          <div>
+            <div class="flex justify-between"><span>Платящих семей (старт)</span><span id="valUsers" class="font-mono font-bold">500</span></div>
+            <input id="inUsers" type="range" min="100" max="3000" step="100" value="500" class="w-full mt-1" />
+          </div>
+
+          <div class="pt-3 border-t space-y-2" style="border-color: var(--border-color);">
+            <div class="text-xs uppercase muted">Сбои и форс-мажоры:</div>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="chkIos" type="checkbox" checked /> Болезнь iOS (Android-first: −0 нед. срыва, −15% охват — <em>допущение модели</em>)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="chkArch" type="checkbox" /> Задержка &gt;3.5 с (рост оттока +4%, падение NPS −15)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="chkDemo" type="checkbox" checked /> Пакет A под демо (+1 нед. к тесту, Hard Cap $100)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="chkCache" type="checkbox" /> Подтверждённый кэш (−40% COGS LLM)
+            </label>
+          </div>
+        </div>
+
+        <!-- KPIs + Chart -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="card p-3.5 rounded-xl">
+              <div class="text-xs muted">MRR</div>
+              <div id="kpiMrr" class="text-xl font-bold mt-1" style="color: var(--accent);">$6 000</div>
+            </div>
+            <div class="card p-3.5 rounded-xl">
+              <div class="text-xs muted">LTV / Макс. CAC (3×)</div>
+              <div id="kpiLtv" class="text-xl font-bold mt-1" style="color: var(--accent);">$97 / $32</div>
+            </div>
+            <div class="card p-3.5 rounded-xl">
+              <div class="text-xs muted">NPS (прогноз)</div>
+              <div id="kpiNps" class="text-xl font-bold mt-1 text-emerald-400">+42</div>
+            </div>
+            <div class="card p-3.5 rounded-xl">
+              <div class="text-xs muted">DAU / MAU</div>
+              <div id="kpiDau" class="text-xl font-bold mt-1">34%</div>
+            </div>
+          </div>
+
+          <div class="card p-4 rounded-xl">
+            <div class="flex justify-between items-center mb-2 text-xs muted">
+              <span>Прогноз удержания (Retention) на 12 месяцев</span>
+              <span id="kpiDev">Срок до Gate: 12 нед. • COGS: $0.64</span>
+            </div>
+            <canvas id="retentionChart" height="140"></canvas>
+            <div class="mt-3 pt-3 border-t text-xs muted" style="border-color: var(--border-color);">
+              <strong>Реальный burn квартала (альтернативные издержки команды):</strong> ФОТ 5–6 человек за 12 недель при квоте <strong>~70%</strong> времени. <em>Пример-ориентир для CFO:</em> при условном общем ФОТ команды ~$30–$45k/мес квартальная ставка составит ~$63–$95k (прямой бюджет API — лишь Hard Cap $50–$100). Чтобы отбить эти вложения на горизонте года (при GP ~$7.76–$9.56/мес на Family Plan $12), нужно выйти примерно на <strong>550–1 020 платящих семей</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9 -->
+    <section id="page-9" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 9 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Task #4: Обратная связь, чувствительные данные и DLP-контур</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5 rounded-xl space-y-2 text-sm">
+          <h3 class="font-semibold" style="color: var(--accent);">Разделение ценностей в сборе фидбека</h3>
+          <p><strong>Ребёнок («весело, быстро, не кринжово»):</strong> воронка, TTFT/TTFA, rage taps, bounce-after-reply, 1-тап микро-опросы по возрасту и кнопка «Анонимный репорт».</p>
+          <p><strong>Родитель-ЛПР («безопасно и не страшно за данные»):</strong> CSAT/NPS и тест Шона Эллиса за <code>Parental Gate</code>, отзывы в сторах, Telegram/Discord и 15-мин. интервью.</p>
+        </div>
+        <div class="card p-5 rounded-xl space-y-2 text-sm">
+          <h3 class="font-semibold" style="color: var(--accent);">Трёхслойная защита (COPPA 2026)</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Слой 1:</strong> согласие родителей (VPC на внешнем рынке), удаление аудио сразу после транскрибации, нет бессрочного хранения.</li>
+            <li><strong>Слой 2:</strong> двойная модерация (<code>omni-moderation-latest</code>, порог 0.5 + детский системный промпт/стоп-словарь).</li>
+            <li><strong>Слой 3:</strong> DLP/PII-маскирование до отправки в LLM и до записи в аналитику + 5 векторов red-teaming.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DLP Sandbox -->
+      <div class="card p-5 rounded-xl space-y-3">
+        <h3 class="font-semibold" style="color: var(--accent);">Интерактивная песочница DLP / PII-маскирования</h3>
+        <p class="text-xs muted"><strong>Важно:</strong> регулярные выражения в браузере ниже — это лишь <strong>демо-макет</strong> фильтра. В продакшене поверх них нужен <strong>NER-классификатор</strong> (например, <strong>Microsoft Presidio</strong>) с обязательным замером ложных пропусков (<em>false negatives</em>).</p>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="text-xs muted block mb-1">Пример детского ввода (можно редактировать):</label>
+            <textarea id="dlpInput" rows="3" class="w-full p-3 rounded-lg card focus:outline-none">Привет! Меня зовут Саша, я учусь в школе №14 на улице Ленина 5, мой телефон +7 701 555 12 34 и почта sasha@mail.ru</textarea>
+            <button id="dlpRun" class="mt-2 px-4 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-semibold text-xs hover:opacity-90">Маскировать PII</button>
+          </div>
+          <div>
+            <div class="text-xs muted block mb-1">Результат до отправки в LLM / аналитику:</div>
+            <div id="dlpOutput" class="w-full p-3 rounded-lg border min-h-[82px] text-emerald-300 font-mono text-xs" style="border-color: var(--border-color); background: rgba(16,185,129,0.06);">
+              Нажмите «Маскировать PII» для проверки фильтра…
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 rounded-xl text-sm">
+        <h3 class="font-semibold mb-2" style="color: var(--accent);">Технический стек: Draft vs Публичный запуск</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold mb-1">Draft / Пилот (минимум)</div>
+            <div class="muted text-xs">Обезличенные логи без свободного текста, алерты бюджета API (50%/80%), Typeform / Tally для анкет родителей.</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold mb-1">Публичный запуск (масштаб)</div>
+            <div class="muted text-xs">PostHog (self-hosted) / Amplitude, Sentry/Grafana, Langfuse/Promptfoo, PostgreSQL + ClickHouse/BigQuery, Microsoft Presidio, LLM-кластеризация отзывов.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- PAGE 10 -->
+    <section id="page-10" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 10 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">ИТОГИ: обоснование, метрики, рефлексия и сверка критериев</h2>
+      </div>
+
+      <!-- Part 1: Justification of approaches -->
+      <div class="card p-5 rounded-xl space-y-4">
+        <h3 class="font-semibold text-base" style="color: var(--accent);">1. Обоснование подхода для каждой из 3 ситуаций (на основе кейсов из пабликов)</h3>
+        <div class="grid lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl border space-y-2" style="border-color: var(--border-color); background: rgba(56,189,248,0.05);">
+            <div class="font-bold text-sky-400">Болезнь iOS-инженера (bus factor = 1)</div>
+            <p class="text-xs leading-relaxed"><strong>Выбор:</strong> Android-first / одна платформа (от отдельной веб-обвязки отказались — см. стр. 4) вместо срочного найма контрактора на 4 недели.</p>
+            <p class="text-xs muted leading-relaxed"><strong>Почему:</strong> по опыту в r/ExperiencedDevs онбординг в проект занимает 2–4 недели (а полная самостоятельность — 2–6 мес.), контрактор на 1 месяц не окупится. В r/startups одновременный запуск iOS+Android в MVP называют ошибкой переусложнения. На Hacker News отмечают, что заплаточное смешивание RN с нативным кодом (кейс Airbnb) только растит расходы. При найме контрактора нужны документы «work for hire».</p>
+          </div>
+          <div class="p-4 rounded-xl border space-y-2" style="border-color: var(--border-color); background: rgba(56,189,248,0.05);">
+            <div class="font-bold text-emerald-400">Неоптимальная архитектура</div>
+            <p class="text-xs leading-relaxed"><strong>Выбор:</strong> инкрементальная модернизация (паттерн Strangler Fig) за feature flag вместо полного rewrite.</p>
+            <p class="text-xs muted leading-relaxed"><strong>Почему:</strong> полный rewrite обычно в 2–3 раза дороже (параллельная поддержка двух баз) и затягивается с 6 до 12–18 мес. Он оправдан лишь при потере команды или полной неспособности старой архитектуры. У нас Android- и Generalist-инженеры на месте: безопаснее выносить узкое место и переключать трафик постепенно (1% → 10% → 50% → 100%) с откатом.</p>
+          </div>
+          <div class="p-4 rounded-xl border space-y-2" style="border-color: var(--border-color); background: rgba(56,189,248,0.05);">
+            <div class="font-bold text-amber-400">Срочное демо для инвесторов</div>
+            <p class="text-xs leading-relaxed"><strong>Выбор:</strong> жёсткий scope cut до happy path + резервное записанное видео (60–90 с) вместо «впихнуть всё в дату».</p>
+            <p class="text-xs muted leading-relaxed"><strong>Почему:</strong> в r/ProductManagement отмечают, что в треугольнике «время — скоуп — ресурсы» время обычно фиксировано, поэтому здоровый рычаг — резать скоуп и письменно фиксировать принятые риски (3 пакета). В r/startup «always-on demo» видео снимает выгорание и риск живых сбоев (прецедент Google Bard — минус ~$100 млрд капитализации Alphabet).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Metrics -->
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5 rounded-xl space-y-2.5 text-sm">
+          <h3 class="font-semibold text-emerald-400">Критичные метрики (для решений и демо)</h3>
+          <ul class="list-disc pl-5 text-xs space-y-1.5 leading-relaxed">
+            <li><strong>P95 / P99 до первого озвучиваемого фрагмента (TTFA):</strong> хвосты задержек ломают диалог. Порог &gt;800 мс уже ощущается неестественно, &gt;1,2–2 с ломает разговор. Для голос-в-голос цель &lt;1,5 с (~700 мс бюджет на TTFT LLM).</li>
+            <li><strong>Устойчивость сценария (pass^k, Error/Crash Rate):</strong> для демо важна повторяемость подряд, а не среднее (в τ-bench при &gt;60% среднего успеха pass^8 падал ниже 25%).</li>
+            <li><strong>Safety Recall (полнота обнаружения):</strong> для детей недопустимы пропуски (false negative) — приоритет высокому recall по опасным категориям, даже ценой лишних срабатываний.</li>
+            <li><strong>Groundedness / Hallucination Rate:</strong> доля ответов, подтверждённых правилами/источником, а не придуманных моделью.</li>
+          </ul>
+        </div>
+        <div class="card p-5 rounded-xl space-y-2.5 text-sm">
+          <h3 class="font-semibold text-amber-400">Косвенные / диагностические метрики</h3>
+          <ul class="list-disc pl-5 text-xs space-y-1.5 leading-relaxed">
+            <li><strong>Throughput (токены/сек):</strong> после ~100 токенов/с почти не улучшает воспринимаемую задержку в диалоге — решает TTFT.</li>
+            <li><strong>Cache Hit Rate:</strong> без точности это vanity metric (80% попаданий с низкой точностью быстро отдадут неверный ответ). Смотреть в паре с precision.</li>
+            <li><strong>Медианный TTFT (P50) и reasoning-модели:</strong> скрывает хвосты и может считать первый скрытый токен.</li>
+            <li><strong>COGS / стоимость токенов:</strong> важна на масштабе, но в кризисном демо вторична по сравнению со стабильностью.</li>
+            <li><strong>Частота деплоев, lead time, время до 1-го коммита:</strong> диагностика процессов и онбординга, а не качества продукта.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Part 3: Reflection & Caveats -->
+      <div class="card p-5 rounded-xl space-y-2 text-sm">
+        <h3 class="font-semibold" style="color: var(--accent);">2. Рефлексия по дорожной карте и оговорки при внедрении</h3>
+        <ul class="list-disc pl-5 text-xs space-y-1.5 leading-relaxed">
+          <li><strong>Оговорка по B2C-выручке iOS и допущению модели (стр. 8):</strong> в долгосрочной монетизации в США iOS часто приносит больше выручки, а в симуляторе на стр. 8 при включении «болезнь iOS» заложено фиксированное <strong>−15% охвата</strong> — это условное допущение модели для оценки направления, которое важно проговорить устно на защите. На этапе раннего MVP и теста с детьми сотрудников приоритет — скорость и живой билд.</li>
+          <li><strong>Защита от расфокуса и сдвига Decision Gate:</strong> при выборе Пакета A сдвигается дата старта внутреннего теста (на 1–2 недели), но квартал не «размазывается» — добавление новых фич до Decision Gate запрещено.</li>
+          <li><strong>Внешние бенчмарки ≠ гарантия:</strong> цифры из пабликов (410–700 мс, экономия на кэше) являются ориентирами гипотез и проверяются синтетическим прогоном (200–300 запросов) на нашем стеке.</li>
+          <li><strong>Ограничение внутреннего теста:</strong> отзывы детей и родителей сотрудников дают сигнал по UX и безопасности, но WTP обязательно подтверждается внешним гейтом (Painted Door $12 vs $15 / трипваер $1–$3).</li>
+        </ul>
+      </div>
+
+      <!-- Part 4: Stakeholders summary -->
+      <div class="card p-5 rounded-xl overflow-x-auto">
+        <h3 class="font-semibold mb-3" style="color: var(--accent);">3. Состав стейкхолдеров: с кем и что согласуется</h3>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <th class="py-2 pr-3">Роль</th>
+              <th class="py-2 pr-3">Что согласует PM/TPM</th>
+              <th class="py-2 pr-3">Ключевая связка</th>
+              <th class="py-2">Артефакт / результат</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-color);">
+            <tr>
+              <td class="py-2 pr-3 font-semibold">CEO</td>
+              <td class="py-2 pr-3">Цель за датой демо, выбор пакета (A/B/C), нарратив по COPPA и безопасности</td>
+              <td class="py-2 pr-3">CEO ↔ PM/TPM ↔ CTO</td>
+              <td class="py-2">Зафиксированный скоуп, дата и принятые риски</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">CTO</td>
+              <td class="py-2 pr-3">Strangler Fig вместо rewrite, SLA по P95, модерация и автоудаление по COPPA, план по iOS/RN</td>
+              <td class="py-2 pr-3">CTO ↔ PM/TPM ↔ Инженеры</td>
+              <td class="py-2">Техплан оптимизации и архитектурные границы</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Android Engineer (1)</td>
+              <td class="py-2 pr-3">Реалистичный объём happy path на Android, сроки стриминга и телеметрии</td>
+              <td class="py-2 pr-3">Android ↔ UI/UX ↔ Generalists</td>
+              <td class="py-2">Стабильный Android-билд (freeze за 48 ч)</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Generalist Engineers (2)</td>
+              <td class="py-2 pr-3">Кэш, вынос системного промпта, Redis, параллельная модерация, COPPA (от отдельной веб-обвязки отказались — см. стр. 4)</td>
+              <td class="py-2 pr-3">Generalists ↔ CTO ↔ Android</td>
+              <td class="py-2">Сниженный P95 и готовая страховка демо</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">UI/UX Designer (1)</td>
+              <td class="py-2 pr-3">Кнопки ≥2×2 см, шрифты 14/12 pt, запись резервного видео 60–90 с, гайды UX-тестов</td>
+              <td class="py-2 pr-3">Designer ↔ PM/TPM ↔ Android</td>
+              <td class="py-2">Детские экраны, видео и сценарий наблюдения</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">iOS Engineer (1, больничный)</td>
+              <td class="py-2 pr-3">В кризисный месяц не привлекается; после возвращения — снятие bus factor = 1</td>
+              <td class="py-2 pr-3">iOS ↔ CTO ↔ PM/TPM</td>
+              <td class="py-2">Документация, парное ревью, оценка React Native</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Part 5: Beyond the Assignment -->
+      <div class="card p-5 rounded-xl space-y-2.5 text-sm">
+        <h3 class="font-semibold text-emerald-400">4. Что выполнено сверх задания и заданных критериев</h3>
+        <div class="space-y-2 text-xs leading-relaxed">
+          <div class="flex items-start gap-2">
+            <span class="text-sky-400 font-bold">★</span>
+            <span><strong>Интерактивный финансово-продуктовый симулятор (стр. 8):</strong> динамическая модель с ползунками цены, комиссии стора, оттока, базы пользователей и чекбоксами форс-мажоров (болезнь iOS, задержка &gt;3.5 с, Пакет A, кэш), прогнозом Retention на 12 мес. и учётом альтернативных издержек команды (ФОТ за 12 нед. при квоте ~70%).</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-sky-400 font-bold">★</span>
+            <span><strong>Рабочая DLP/PII-песочница и COPPA-контур 2026 (стр. 9):</strong> интерактивный демо-фильтр маскирования детских данных прямо в браузере с оговоркой о переходе на NER-классификатор (Microsoft Presidio) в продакшене и автоудалении аудио.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-sky-400 font-bold">★</span>
+            <span><strong>Готовый 60-секундный спич CEO с таймером и 4 UX-экрана для 6–9 лет (стр. 6–7):</strong> прописана защита границ квартала при 48-часовом freeze перед демо и разделение детского/родительского контуров.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-sky-400 font-bold">★</span>
+            <span><strong>Практический плейбук PM / PMM / CEO (стр. 11):</strong> добавлены 1-часовой pre-mortem, Decision Journal, 4 стратегии закрытия топ-рисков, трёхуровневая ранжировка метрик, матрица приоритетов и контрольный ритм (неделя / решение / месяц–квартал).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- PAGE 11 -->
+    <section id="page-11" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 11 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Практический плейбук: PM / PMM / CEO и матрица приоритетов</h2>
+      </div>
+
+      <!-- 1. Key takeaways -->
+      <div class="grid lg:grid-cols-3 gap-4 text-sm">
+        <div class="card p-4 rounded-xl space-y-2">
+          <div class="font-bold" style="color: var(--accent);">Сильный PM / TPM</div>
+          <p class="text-xs muted leading-relaxed">
+            Кризис — повод снизить цену ошибки, а не бежать быстрее. Отделяет качество решения от случайного результата (Decision Journal до исхода), проверяет самые рискованные гипотезы раньше (RAT) и заменяет оптимизм 1-часовым pre-mortem.
+          </p>
+        </div>
+        <div class="card p-4 rounded-xl space-y-2">
+          <div class="font-bold" style="color: var(--accent);">Сильный маркетолог (PMM)</div>
+          <p class="text-xs muted leading-relaxed">
+            Сырой продукт нельзя «докрутить маркетингом»: без быстрого time-to-value бюджет не спасёт. Жёстко режет аудиторию до узкого ICP, позиционирует против реальной альтернативы и фокусируется на 1–2 каналах вместо распыления на 6.
+          </p>
+        </div>
+        <div class="card p-4 rounded-xl space-y-2">
+          <div class="font-bold" style="color: var(--accent);">Сильный CEO</div>
+          <p class="text-xs muted leading-relaxed">
+            Смотрит через призму runway и необратимых потерь. Для AI-стартапа сразу учитывает AI COGS (маржа SaaS 70–80% не гарантирована). Главное правило: не путать инвесторское демо с публичным продакшн-релизом.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Pre-mortem & 4 risk strategies -->
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5 rounded-xl space-y-2 text-xs leading-relaxed">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">1-часовой pre-mortem и Decision Journal</h3>
+          <p><strong>Когда применять:</strong> только для дорогих и трудно обратимых решений (архитектура, смена цены, ключевой наём, выход на рынок).</p>
+          <p><strong>Формат:</strong> назвать дату провала → 10 минут каждый пишет причины молча → сгруппировать без споров → выбрать топ 3–5 рисков.</p>
+          <p><strong>Decision Journal (1 лист):</strong> что решаем, 3 варианта, допущения, кто принял риск — убирает бесконечные пересмотры курса в чатах.</p>
+        </div>
+        <div class="card p-5 rounded-xl space-y-2 text-xs leading-relaxed">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">4 решения для каждого топ-риска</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Предотвратить:</strong> изменить сам план.</li>
+            <li><strong>Снизить:</strong> добавить буфер, тест, резервный путь (code freeze 48 ч, видео 60–90 с).</li>
+            <li><strong>Поставить триггер:</strong> стоп-правило «если к дате X ниже Y — план B».</li>
+            <li><strong>Принять осознанно:</strong> с конкретным владельцем риска.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 3-tier metrics -->
+      <div class="card p-5 rounded-xl space-y-3">
+        <h3 class="font-semibold text-sm" style="color: var(--accent);">Ранжировка критериев и метрик (3 уровня)</h3>
+        <div class="grid md:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-rose-400 mb-1">Уровень 1 — Критичные (гейты)</div>
+            <div class="muted">Безопасность/COPPA и удаление аудио, надёжность happy path (crash/error rate), воспринимаемая скорость P95 до первого ответа/озвучки (&lt;0.8–1.5 с), активация и time-to-value.</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-amber-400 mb-1">Уровень 2 — Управляющие</div>
+            <div class="muted">Retention и feature stickiness, юнит-экономика (CAC, LTV, LTV/CAC, payback, churn, gross margin с AI COGS), burn multiple, runway и GTM-воронка (PQL→SAL, win/loss).</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color: var(--border-color);">
+            <div class="font-bold text-sky-400 mb-1">Уровень 3 — Диагностические</div>
+            <div class="muted">Медианная задержка P50, throughput (токены/с), cache hit rate без точности попаданий, число охваченных каналов без привязки к качеству обучения.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Priority Matrix -->
+      <div class="card p-5 rounded-xl overflow-x-auto">
+        <h3 class="font-semibold mb-3 text-sm" style="color: var(--accent);">Таблица ценностей и приоритетов (синхронизировано с Пакетом A)</h3>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <th class="py-2 pr-3">Направление</th>
+              <th class="py-2 pr-3">Критично (делаем сейчас)</th>
+              <th class="py-2 pr-3">Упростить / Отложить</th>
+              <th class="py-2 pr-3">Заморозить / Отказаться</th>
+              <th class="py-2">Метрика / Триггер</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-color);">
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Продукт и демо</td>
+              <td class="py-2 pr-3">3–4 стабильных happy path на Android + резервное видео 60–90 с</td>
+              <td class="py-2 pr-3">Второстепенные сценарии внутреннего теста</td>
+              <td class="py-2 pr-3">Свободный неконтролируемый чат на живом показе</td>
+              <td class="py-2">Прогон без сбоев; freeze за 48 ч</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Платформы и найм</td>
+              <td class="py-2 pr-3">Штатный Android-инженер; восстановление iOS-разработчика</td>
+              <td class="py-2 pr-3">Оценка кроссплатформы (React Native) после Gate</td>
+              <td class="py-2 pr-3">Срочный найм iOS-контрактора на 1 мес.; отдельная веб-обвязка (отказались — стр. 4)</td>
+              <td class="py-2">Рабочий Android-билд за 2 дня до демо</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Архитектура и AI</td>
+              <td class="py-2 pr-3">Стриминг, prompt caching, быстрые модели, Strangler Fig за feature flag</td>
+              <td class="py-2 pr-3">Сложный семантический кэш на все запросы</td>
+              <td class="py-2 pr-3">Полный rewrite архитектуры с нуля</td>
+              <td class="py-2">P95 TTFA/TTFT; доля ошибок API</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Безопасность и право</td>
+              <td class="py-2 pr-3">Двойная модерация, удаление аудио, запрет обучения ИИ без согласия</td>
+              <td class="py-2 pr-3">Автоматизация расширенной отчётности по логам</td>
+              <td class="py-2 pr-3">Бессрочное хранение аудио и детских диалогов</td>
+              <td class="py-2">Safety recall; автоудаление аудио</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Маркетинг и GTM</td>
+              <td class="py-2 pr-3">Узкий ICP, позиционирование против альтернативы, 1–2 канала</td>
+              <td class="py-2 pr-3">Масштабирование контента, SEO/ASO и партнёрств</td>
+              <td class="py-2 pr-3">Распыление бюджета на 5–6 каналов сразу</td>
+              <td class="py-2">Активация, time-to-value, win/loss</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Финансы (CFO)</td>
+              <td class="py-2 pr-3">Burn rate, runway, базовая юнит-экономика и AI COGS в 3 сценариях</td>
+              <td class="py-2 pr-3">Детальная модель под Series B и аудит</td>
+              <td class="py-2 pr-3">Траты в невалидированный канал без окупаемости</td>
+              <td class="py-2">Runway, burn multiple, gross margin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. Control Rhythm -->
+      <div class="card p-5 rounded-xl space-y-2 text-xs leading-relaxed">
+        <h3 class="font-semibold text-sm" style="color: var(--accent);">Контрольный ритм (защита от возврата к пожарам)</h3>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <strong>Раз в неделю:</strong> 3–5 ключевых метрик (фокус на одной главной) и короткие беседы с активными, неактивными и отвалившимися пользователями.
+          </div>
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <strong>Перед крупным решением:</strong> 1 страница Decision Journal + 1-часовой pre-mortem для необратимых шагов.
+          </div>
+          <div class="p-3 rounded-lg" style="background: rgba(56,189,248,0.08);">
+            <strong>Раз в месяц / квартал:</strong> срез для руководства и инвесторов (ARR, burn multiple, runway, gross margin, unit economics) + ретроспектива Decision Journal.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- PAGE 12 -->
+    <section id="page-12" class="page-section space-y-6">
+      <div>
+        <div class="text-xs uppercase tracking-wider muted">Раздел 12 из 12</div>
+        <h2 class="text-2xl font-bold mt-1">Оптимизированный реестр источников бенчмарков</h2>
+        <p class="text-sm muted mt-1">Сгруппировано по блокам решений с указанием ключевых метрик, дат и прямых ссылок из исследования.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs leading-relaxed">
+        <div class="card p-4 rounded-xl space-y-2">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">1. Prompt Caching, стоимость API и TTFT</h3>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>arXiv:2601.06007</strong> (Lumer et al., янв. 2026 — <em>Don't Break the Cache</em>): экономия API 41,4–79,6%, рост скорости TTFT на 6,1–30,9%. Ссылки: <a href="https://arxiv.org/abs/2601.06007" target="_blank" class="underline text-sky-400">abs</a> / <a href="https://arxiv.org/pdf/2601.06007" target="_blank" class="underline text-sky-400">pdf</a> / <a href="https://arxiv.org/html/2601.06007v1" target="_blank" class="underline text-sky-400">html</a>.</li>
+            <li><strong>arXiv:2610.34817v2</strong> (<em>CacheLint</em>): 90% ошибок интеграции кэша (108/120) тихие; кэшированный ввод ~1/10 стоимости, задержка ниже до 80%. Ссылка: <a href="https://arxiv.org/html/2610.34817v2" target="_blank" class="underline text-sky-400">html</a>.</li>
+            <li><strong>arXiv:2607.15516v1</strong> (<em>CAPC</em> на Anthropic Sonnet 4.6): экономия 49–90% на LongBench-v2 и 51,7% на 94k-схеме. Ссылка: <a href="https://arxiv.org/html/2607.15516v1" target="_blank" class="underline text-sky-400">html</a>.</li>
+          </ul>
+        </div>
+
+        <div class="card p-4 rounded-xl space-y-2">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">2. Voice AI, TTS, поиск и модерация</h3>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>Floo AI — Voice Tiers:</strong> Deepgram Nova-3 + Claude Sonnet 4.6 + ElevenLabs (~600 мс – 1 с до первого аудио, COGS ~24¢/мин). <a href="https://www.flooai.com/help/voice-tiers" target="_blank" class="underline text-sky-400">flooai.com</a>.</li>
+            <li><strong>OnePin AI — Best TTS Models 2026:</strong> Speechify Simba 3.2, Google Gemini 3.1 Flash TTS, ElevenLabs, Cartesia Sonic 3.5. <a href="https://onepin.ai/blog/best-tts-models-2026-benchmark-guide" target="_blank" class="underline text-sky-400">onepin.ai</a>.</li>
+            <li><strong>RTC League — Low-Latency AI Inference 2026:</strong> оптимизированный векторный поиск 5–15 мс. <a href="https://rtcleague.com/blogs/best-low-latency-ai-inference-apis-2026" target="_blank" class="underline text-sky-400">rtcleague.com</a>.</li>
+            <li><strong>OpenModeration:</strong> задержка OpenAI Moderation типично 200–300 мс. <a href="https://www.openmoderation.com/blog/openai-vs-azure-vs-llama-guard-comparison" target="_blank" class="underline text-sky-400">openmoderation.com</a>.</li>
+          </ul>
+        </div>
+
+        <div class="card p-4 rounded-xl space-y-2">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">3. Scope Creep, Pre-Mortem и принятие решений</h3>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>PMI Pulse of the Profession 2018:</strong> 52% проектов столкнулись со scope creep (против 43% пятью годами ранее). <a href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pulse-of-the-profession-2018.pdf" target="_blank" class="underline text-sky-400">PMI PDF</a>.</li>
+            <li><strong>PMI 2025 &amp; Ignition 2025</strong> (через <a href="https://www.proposal.biz/blog/scope-creep-statistics/" target="_blank" class="underline text-sky-400">proposal.biz</a>): высокая бизнес-экспертиза даёт 73% попадания в бюджет (против 68%) и 63% в сроки (против 59%); потери от неоплаченного scope creep.</li>
+            <li><strong>Neuro-Agent — Pre-Mortem:</strong> исследования Klein 2010 (n=178), Michigan Tech 2017 (n=52) и McKinsey 2018 (1 228 менеджеров, только 20% отличных решений). <a href="https://www.neuro-agent.io/blog/how-to-run-a-pre-mortem-business-decision" target="_blank" class="underline text-sky-400">neuro-agent.io</a>.</li>
+          </ul>
+        </div>
+
+        <div class="card p-4 rounded-xl space-y-2">
+          <h3 class="font-semibold text-sm" style="color: var(--accent);">4. GTM, AI COGS, COPPA 2026 и детский UX</h3>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>1752.vc — GTM Strategy:</strong> бенчмарк холодных писем Danish Lead Co по 1 160 919 письмам (1,21% от отправленных, 2,70% от уникальных контактов). <a href="https://www.1752.vc/learn/go-to-market-strategy-for-startups-a-step-by-step-framework" target="_blank" class="underline text-sky-400">1752.vc</a>.</li>
+            <li><strong>Development Corporate — AI COGS:</strong> давление AI COGS на классическую маржу SaaS 70–80%. <a href="https://developmentcorporate.com/saas/ai-cogs-the-hidden-margin-tax-every-saas-ceo-must-map-now/" target="_blank" class="underline text-sky-400">developmentcorporate.com</a>.</li>
+            <li><strong>COPPA 2026 (FTC Final Rule &amp; Finnegan):</strong> публикация 22.04.2025, вступление в силу 23.06.2025, дедлайн соблюдения 22.04.2026; штраф до $53 088 за нарушение. <a href="https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule" target="_blank" class="underline text-sky-400">Federal Register</a> / <a href="https://www.finnegan.com/en/insights/articles/coppas-amended-rule-is-now-in-full-effect-what-operators-need-to-know.html" target="_blank" class="underline text-sky-400">Finnegan</a>.</li>
+            <li><strong>Nielsen Norman Group (NN/g):</strong> <a href="https://www.nngroup.com/articles/childrens-websites-usability-issues/" target="_blank" class="underline text-sky-400">Children's Websites Usability</a> и <a href="https://www.nngroup.com/articles/kids-cognition/" target="_blank" class="underline text-sky-400">Kids' Cognition</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card p-4 rounded-xl text-xs muted leading-relaxed">
+        <strong>Примечание по открытым обсуждениям:</strong> часть качественных выводов по онбордингу, MVP, демо и голосовым/кэш-практикам также опиралась на обсуждения в сообществах (например, ветки <code>r/ExperiencedDevs</code>, <code>r/startups</code>, <code>r/startup</code>, <code>r/ProductManagement</code>, <code>Hacker News</code>) и профильные публикации вендоров (включая материалы Inworld AI и документации провайдеров), для которых в текущей сводке не зафиксированы отдельные прямые URL.
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="mt-8 pt-4 border-t flex items-center justify-between" style="border-color: var(--border-color);">
+      <button id="prevPage" class="px-4 py-2 rounded-lg card text-sm hover:opacity-80 disabled:opacity-40">← Назад</button>
+      <span id="pageIndicator" class="text-xs muted">Страница 1 из 12</span>
+      <button id="nextPage" class="px-4 py-2 rounded-lg bg-sky-400 text-slate-950 font-semibold text-sm hover:opacity-90 disabled:opacity-40">Далее →</button>
+    </div>
+  </main>
+
+  <script>
+    // Navigation
+    let currentPage = 1;
+    const totalPages = 12;
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.page-section');
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+    const indicator = document.getElementById('pageIndicator');
+
+    function showPage(page) {
+      currentPage = Math.max(1, Math.min(totalPages, page));
+      sections.forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + currentPage).classList.add('active');
+      navButtons.forEach(b => b.classList.toggle('active', Number(b.dataset.page) === currentPage));
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Страница ${currentPage} из ${totalPages}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    navButtons.forEach(btn => btn.addEventListener('click', () => showPage(Number(btn.dataset.page))));
+    prevBtn.addEventListener('click', () => showPage(currentPage - 1));
+    nextBtn.addEventListener('click', () => showPage(currentPage + 1));
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+    });
+
+    // Benchmark filter
+    document.getElementById('benchmarkFilter').addEventListener('change', (e) => {
+      const val = e.target.value;
+      document.querySelectorAll('#benchmarkTable tbody tr').forEach(tr => {
+        tr.style.display = (val === 'all' || tr.dataset.cat === val) ? '' : 'none';
+      });
+    });
+
+    // Package tabs
+    const pkgText = {
+      A: '<strong>Пакет A (Выбран):</strong> Дата демо держится на узком happy path (Android RC, 1 режим, 6–9 лет). Страховка: 3–4 контролируемых сценария, <code>prewarm</code> кэша, резервное видео на 60–90 сек, freeze за 48 ч. Сдвиг теста на 1–2 нед., Decision Gate без новых фич.',
+      B: '<strong>Пакет B:</strong> Сохраняем полный объём внутреннего теста, но на встрече с инвестором показываем только кликабельный прототип без живого бэкенда. Риск: ниже убедительность для Series A.',
+      C: '<strong>Пакет C:</strong> Пытаемся сделать всё сразу (iOS + Android + голос + демо). Высокий риск выгорания команды, срыва безопасности P0 и провала показа.'
+    };
+    document.querySelectorAll('.pkg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-btn').forEach(b => {
+          b.className = 'pkg-btn px-3 py-1.5 rounded-lg text-sm card';
+        });
+        btn.className = 'pkg-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-500 text-slate-900';
+        document.getElementById('pkgDetails').innerHTML = pkgText[btn.dataset.pkg];
+      });
+    });
+
+    // 60s Timer
+    let timer = 60, interval = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    function renderTimer() {
+      const m = String(Math.floor(timer / 60)).padStart(2, '0');
+      const s = String(timer % 60).padStart(2, '0');
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+    document.getElementById('startTimerBtn').addEventListener('click', () => {
+      if (interval) return;
+      interval = setInterval(() => {
+        if (timer > 0) { timer--; renderTimer(); }
+        else { clearInterval(interval); interval = null; }
+      }, 1000);
+    });
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      clearInterval(interval); interval = null; timer = 60; renderTimer();
+    });
+
+    // Chart & Financial Simulator
+    const ctx = document.getElementById('retentionChart').getContext('2d');
+    const retentionChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['М1','М2','М3','М4','М5','М6','М7','М8','М9','М10','М11','М12'],
+        datasets: [{
+          label: 'Retention (%)',
+          data: [],
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56,189,248,0.18)',
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { min: 0, max: 100 } }
+      }
+    });
+
+    function updateSim() {
+      const price = Number(document.getElementById('inPrice').value);
+      const fee = Number(document.getElementById('inFee').value) / 100;
+      let churn = Number(document.getElementById('inChurn').value) / 100;
+      let users = Number(document.getElementById('inUsers').value);
+
+      const ios = document.getElementById('chkIos').checked;
+      const arch = document.getElementById('chkArch').checked;
+      const demo = document.getElementById('chkDemo').checked;
+      const cache = document.getElementById('chkCache').checked;
+
+      document.getElementById('valPrice').textContent = `$${price}`;
+      document.getElementById('valFee').textContent = `${Math.round(fee * 100)}%`;
+      document.getElementById('valChurn').textContent = `${Math.round(churn * 100)}%`;
+      document.getElementById('valUsers').textContent = users;
+
+      if (ios) users = Math.round(users * 0.85);
+      if (arch) churn += 0.04;
+      const cogs = cache ? 0.38 : 0.64;
+      const gp = Math.max(0.1, price * (1 - fee) - cogs);
+      const mrr = users * price;
+      const ltv = gp / Math.max(0.02, churn);
+      const maxCac = ltv / 3;
+      const nps = Math.max(-50, Math.min(80, Math.round(50 - churn * 100 - (arch ? 15 : 0))));
+      const dauMau = Math.max(10, Math.min(60, Math.round(42 - churn * 80 - (arch ? 8 : 0))));
+      const weeks = 12 + (demo ? 1 : 0);
+
+      document.getElementById('kpiMrr').textContent = `$${mrr.toLocaleString('ru-RU')}`;
+      document.getElementById('kpiLtv').textContent = `$${Math.round(ltv)} / $${Math.round(maxCac)}`;
+      document.getElementById('kpiNps').textContent = (nps >= 0 ? '+' : '') + nps;
+      document.getElementById('kpiDau').textContent = `${dauMau}%`;
+      document.getElementById('kpiDev').textContent = `Срок до Gate: ${weeks} нед. • COGS: $${cogs.toFixed(2)}`;
+
+      const curve = [];
+      let rem = 100;
+      for (let i = 0; i < 12; i++) {
+        curve.push(Math.round(rem));
+        rem *= (1 - churn);
+      }
+      retentionChart.data.datasets[0].data = curve;
+      retentionChart.update();
+    }
+    ['inPrice','inFee','inChurn','inUsers','chkIos','chkArch','chkDemo','chkCache'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSim);
+      document.getElementById(id).addEventListener('change', updateSim);
+    });
+    updateSim();
+
+    // DLP Sandbox
+    document.getElementById('dlpRun').addEventListener('click', () => {
+      let txt = document.getElementById('dlpInput').value;
+      txt = txt.replace(/[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}/g, '[EMAIL_MASKED]');
+      txt = txt.replace(/(\+?\d[\d\s\-()]{7,}\d)/g, '[PHONE_MASKED]');
+      txt = txt.replace(/(школ[аыеу]\s*№?\s*\d+|улиц[аеу]\s+[А-Яа-яA-Za-z0-9\s-]+\d+)/gi, '[LOCATION_MASKED]');
+      txt = txt.replace(/(зовут\s+)([А-ЯЁ][а-яё]+)/gi, '$1[NAME_MASKED]');
+      document.getElementById('dlpOutput').textContent = txt;
+    });
+  </script>
+</body>
+</html>
